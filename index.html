@@ -342,6 +342,7 @@
         <div class="links">
           <a href="#triunity">Triunity</a>
           <a href="#systems">The Systems</a>
+          <a href="#more-projects">More Projects</a>
           <a href="#architecture">Architecture</a>
           <a href="#open-work">Open Work</a>
           <a href="#aeon-dawn">Aeon Dawn</a>
@@ -358,7 +359,7 @@
           <p class="hero-kicker">Axiom Zeta Innovations — Open Collaboration</p>
           <h1>Build predictive intelligence <em>with us</em>.</h1>
           <p class="hero-sub">We build <strong>Triunity Intelligence</strong>, a governed architecture for multi-tool AI, and the <strong>Thoth family</strong> of HRM predictive workbenches — for crypto markets, AI-ecosystem dynamics, and severe weather. They share one auditable engine, and they are unfinished in exactly the places good collaborators matter most.</p>
-          <p class="hero-note">This page is a recruiting brief, not a sales pitch — so it states plainly what each system actually does today, what it does not do, and where your work would go. Everything below reflects a line-by-line code audit of the three repositories, completed November 22, 2026.</p>
+          <p class="hero-note">This page is a recruiting brief, not a sales pitch — so it states plainly what each system actually does today, what it does not do, and where your work would go. Everything below reflects a line-by-line code audit of the three repositories, completed November 22, 2026. Four further projects, added December 2026, are described from their own project documentation instead — see More Projects.</p>
           <div class="cta-row">
             <a class="btn btn-gold" href="#open-work">See the open work</a>
             <a class="btn btn-ghost" href="https://axiomzetainnovations.com" target="_blank" rel="noopener">Start a conversation</a>
@@ -611,11 +612,203 @@
         </div>
       </section>
 
+      <!-- ============ MORE PROJECTS ============ -->
+      <section id="more-projects">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-index">03 — More Projects</p>
+            <h2>Four more projects, same discipline</h2>
+            <p class="sec-lede">Beyond the Thoth workbenches, four further projects are open for collaboration — a local command hub, a language-model training path, a MetaTrader 5 desktop copilot, and a sovereign intelligence research platform. Each is described from its own project documentation, as supplied in December 2026; they were not part of the November 22 code audit, and the same honesty rule applies: what is real is named, and what is not built yet is named as not built. <strong>None of the four names a public repository in its documentation, so there are no repository links here.</strong></p>
+          </div>
+
+          <!-- Quadra Seer Governing Sanctum -->
+          <article class="oracle" id="governing-sanctum">
+            <div class="oracle-head">
+              <div class="oracle-top">
+                <div>
+                  <p class="oracle-name">Quadra Seer · Command Hub</p>
+                  <h3>Quadra Seer Governing Sanctum</h3>
+                  <p class="oracle-framing">A local-first AI command hub — a React frontend, an Atlantean backend, and optional symbolic governance — <em>that runs on your own machine, not in our cloud.</em></p>
+                </div>
+                <div class="chips" aria-label="Quadra Seer Governing Sanctum status">
+                  <span class="chip live">Runtime · <b>Local via Docker</b></span>
+                  <span class="chip">Models · <b>Local Ollama or Gemini</b></span>
+                  <span class="chip">Tests · <b>31 pass</b></span>
+                  <span class="chip warn">Governance · <b>Compute-gated, off by default</b></span>
+                  <span class="chip warn">Deployment · <b>Local only</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="oracle-body">
+              <p class="oracle-desc">Docker Compose starts the full local stack — frontend, Atlantean backend, Redis-backed memory, a provider-independent Agent Bus, and Ollama pulling Qwen3:8b on first start — with Gemini as an optional provider instead of local inference. On top sits the QUADRA symbolic governance layer: a symbolic reasoner, a governance gate, and a scheduler that decide, under explicit compute budgets, whether a query earns extra reasoning. Phase 7 hardening — error feedback, refresh instrumentation, sync reliability, regression tests — is recorded complete.</p>
+              <div class="real-grid">
+                <div class="real-col is-real">
+                  <h5>What is real</h5>
+                  <ul>
+                    <li><strong>The local stack runs.</strong> One command builds the frontend, backend, Redis, Agent Bus, and Ollama; the app opens at localhost:3000.</li>
+                    <li><strong>A provider-independent Agent Bus.</strong> Local Ollama or Gemini behind one bus; the Gemini key stays server-side and never reaches the browser.</li>
+                    <li><strong>Governance is real but gated.</strong> Symbolic reasoning and governance invocations are bounded by explicit budgets — and disabled unless deliberately enabled.</li>
+                    <li><strong>Verification recorded.</strong> Type-check and build pass; 12 frontend Vitest tests and 19 Agent Bus tests pass, including workflow, permission, vault, and adapter checks.</li>
+                  </ul>
+                </div>
+                <div class="real-col not-yet">
+                  <h5>What is not — yet</h5>
+                  <ul>
+                    <li><strong>Live inference untested here.</strong> No installed model or provider credentials were available when the workspace verification ran, so live Ollama and cloud inference were not tested.</li>
+                    <li><strong>No visual browser testing.</strong> UI behavior was tested with jsdom; responsive styling on real mobile and tablet devices remains uninspected.</li>
+                    <li><strong>No public deployment.</strong> It runs locally; there is no hosted instance to visit.</li>
+                    <li><strong>Governance off by default.</strong> The symbolic modules are optional by design — they do not run continuously.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVIE AZ-LLM -->
+          <article class="oracle" id="evie-az-llm">
+            <div class="oracle-head">
+              <div class="oracle-top">
+                <div>
+                  <p class="oracle-name">E.V.I.E. · Language Model</p>
+                  <h3>EVIE AZ-LLM</h3>
+                  <p class="oracle-framing">An engineering preview of a 2.5-billion-parameter field-residual language model — <em>the architecture is defined and the training path is built. No full 2.5B training has been performed.</em></p>
+                </div>
+                <div class="chips" aria-label="EVIE AZ-LLM status">
+                  <span class="chip">Parameters · <b>2.49B defined</b></span>
+                  <span class="chip warn">Training · <b>Not performed</b></span>
+                  <span class="chip">Tests · <b>73 CPU pass</b></span>
+                  <span class="chip">Hardware · <b>80 GB-class GPU</b></span>
+                  <span class="chip warn">Status · <b>Engineering preview</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="oracle-body">
+              <p class="oracle-desc">E.V.I.E. T3n 2.5B is a single active training path: a 2,492,344,320-parameter model — 22 blocks, width 3072, 24 heads, 1024 byte-token context — with four active T3n field residuals (Architect, Smoother, Foundation, Attractor) at strength 0.05. The Foundation graph is fitted deterministically from the first 1 MiB of training bytes. The trainer, a GPU commissioning notebook, and a unified guide are the deliverable; the repository holds the source patch and notebook, not a trained archive.</p>
+              <blockquote class="honest">
+                “This is only a mechanics test, not evidence of improved linguistic ability or T3n superiority.”
+                <footer>— E.V.I.E. unified training guide, verbatim</footer>
+              </blockquote>
+              <div class="real-grid">
+                <div class="real-col is-real">
+                  <h5>What is real</h5>
+                  <ul>
+                    <li><strong>The architecture is fully specified.</strong> Parameter count verified on meta-device; field residuals, RoPE, tied embeddings, causal masking, and the 257-token byte vocabulary are pinned in the runner.</li>
+                    <li><strong>Mechanics verified on CPU.</strong> 73 tests pass (3 skipped as environment-dependent); the four active fields match the reference adapter within tolerance, and checkpoint resume reproduces weights exactly.</li>
+                    <li><strong>A small-model signal exists.</strong> Four small-model updates moved validation NLL from 5.57565 to 5.18271 on fixed byte windows — a mechanics check, not a capability claim.</li>
+                  </ul>
+                </div>
+                <div class="real-col not-yet">
+                  <h5>What is not — yet</h5>
+                  <ul>
+                    <li><strong>No full 2.5B training.</strong> Stated plainly in the README: no full training has been performed, and full-model fit is unverified.</li>
+                    <li><strong>GPU numbers unverified.</strong> CUDA parity, peak GPU memory, and throughput remain unmeasured; the pilot needs a BF16-capable 80 GB-class GPU with roughly 70 GiB free.</li>
+                    <li><strong>No distributed trainer, no production inference adapter.</strong> The remaining six T3n algorithms are retained as source, not activated by this runner.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Aegis Desk MT5 -->
+          <article class="oracle" id="aegis-desk">
+            <div class="oracle-head">
+              <div class="oracle-top">
+                <div>
+                  <p class="oracle-name">AegisDesk · Trading</p>
+                  <h3>Aegis Desk MT5</h3>
+                  <p class="oracle-framing">A Windows desktop copilot and execution control plane for MetaTrader 5 — <em>the current checkpoint is a locked private beta that reads broker data only. It cannot submit or close orders.</em></p>
+                </div>
+                <div class="chips" aria-label="Aegis Desk MT5 status">
+                  <span class="chip">Platform · <b>Windows Electron</b></span>
+                  <span class="chip warn">Version · <b>v3.0.3 checkpoint</b></span>
+                  <span class="chip warn">Execution · <b>Read-only, disabled</b></span>
+                  <span class="chip">Tests · <b>Python 9 groups pass</b></span>
+                  <span class="chip warn">Status · <b>Private beta</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="oracle-body">
+              <p class="oracle-desc">AegisDesk MT5 is a native Windows 10/11 Electron application built around persistent main-process connectivity, one Python worker per account, and a 15-step execution gateway that requires two stages of explicit local human authorization before any order. Version 3.0.3 is a development checkpoint: read-only broker exposure synchronization with a separate MT5 Live display. The v3.0.1 release underneath it carries the connectivity, worker-isolation, and risk-enforcement work; the checkpoint freezes execution out.</p>
+              <blockquote class="honest">
+                “It does NOT support broker order submission or closure. Do not enable funded trading.”
+                <footer>— AegisDesk private beta status, verbatim</footer>
+              </blockquote>
+              <div class="real-grid">
+                <div class="real-col is-real">
+                  <h5>What is real</h5>
+                  <ul>
+                    <li><strong>The connection architecture is built.</strong> A persistent global connection survives tab switches and reloads; at most one worker per account, with circuit-breaker protection and verified-ownership shutdown.</li>
+                    <li><strong>The execution gateway is built — and gated.</strong> Fifteen steps, two explicit human authorizations, atomic duplicate-order reservations, replay nonces, zero implicit risk tolerance, no automatic retries on uncertain fills.</li>
+                    <li><strong>Read-only broker data works.</strong> Live quotes, positions, pending orders, and history flow through the persistent connection with no silent fallback to simulation.</li>
+                    <li><strong>Python tests pass.</strong> 9 test groups pass in the Linux workspace, including the broker reply classifier.</li>
+                  </ul>
+                </div>
+                <div class="real-col not-yet">
+                  <h5>What is not — yet</h5>
+                  <ul>
+                    <li><strong>No execution in this checkpoint.</strong> Order submission and closure are disabled; the broker reply classifier is preparatory code, not an integrated execution adapter.</li>
+                    <li><strong>Windows acceptance pending.</strong> TypeScript compilation, Windows packaging, and live MT5 acceptance remain unverified for this checkpoint; the installer is unsigned.</li>
+                    <li><strong>No profit or live-readiness claim.</strong> Stated in the status notes — this is a private beta candidate, not a product you can trade on.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- hrmit-equalibra -->
+          <article class="oracle" id="hrmit-equalibra">
+            <div class="oracle-head">
+              <div class="oracle-top">
+                <div>
+                  <p class="oracle-name">HRMIT · Sovereign Intelligence</p>
+                  <h3>hrmit-equalibra</h3>
+                  <p class="oracle-framing">A research platform for an independently trainable language model with verifiable accountability — <em>a research build under an explicit acceptance contract, not a product.</em></p>
+                </div>
+                <div class="chips" aria-label="hrmit-equalibra status">
+                  <span class="chip warn">Stage · <b>Gate 0/1 in progress</b></span>
+                  <span class="chip">Model · <b>Transformer control + HRMIT-FD</b></span>
+                  <span class="chip live">Accountability · <b>BlackBox ledger</b></span>
+                  <span class="chip">Storage · <b>Sovereign Vault, local-first</b></span>
+                  <span class="chip warn">Status · <b>Research build</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="oracle-body">
+              <p class="oracle-desc">AZ-LLM / HRMIT-FD is Axiom Zeta's sovereign intelligence research platform: a functioning, independently trainable language-model platform with BlackBox operational accountability, Triunity/MCAL cognitive orchestration, persistent memory, and secure local-first storage in the Sovereign Vault. The experimental core is HRMIT-FD, a field-modulated neural architecture; the conventional Transformer is the scientific control, and original mechanisms must earn their place through evidence. Work proceeds under a master build directive with explicit gates.</p>
+              <blockquote class="honest">
+                “Nothing here is production-ready, and no performance claim is made beyond recorded, reproducible results.”
+                <footer>— hrmit-equalibra README, verbatim</footer>
+              </blockquote>
+              <div class="real-grid">
+                <div class="real-col is-real">
+                  <h5>What is real</h5>
+                  <ul>
+                    <li><strong>The platform layout is complete.</strong> Models, research, tokenizer, data, training, inference, services, evaluation, configs, deploy, tests, and docs — the full tree exists and builds under the directive.</li>
+                    <li><strong>Accountability is built in.</strong> BlackBox records operational accountability; policy and verification gateways sit in front of the services.</li>
+                    <li><strong>Gates are recorded, not asserted.</strong> Gate results live in the docs; upstream snapshots are preserved with attribution and licenses intact.</li>
+                  </ul>
+                </div>
+                <div class="real-col not-yet">
+                  <h5>What is not — yet</h5>
+                  <ul>
+                    <li><strong>Gate 0/Gate 1 still in progress.</strong> The build is at the start of its acceptance contract; nothing is production-ready.</li>
+                    <li><strong>The experimental architecture is unproven.</strong> HRMIT-FD must earn promotion through the gates against the Transformer control — no performance claim is made for it yet.</li>
+                    <li><strong>Not public.</strong> The build lives in a private GitLab project; there is no public repository to link.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <p style="font-size:15.5px;color:var(--muted);max-width:820px;">The stage of each project above is stated in its own words — a checkpoint, a preview, a beta candidate, a research build. If you work on one of them, the first thing to read is its own status note: that is where the open work is named.</p>
+        </div>
+      </section>
+
       <!-- ============ ARCHITECTURE ============ -->
       <section id="architecture">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-index">03 — The Shared Architecture</p>
+            <p class="sec-index">04 — The Shared Architecture</p>
             <h2>The substrate is the real asset</h2>
             <p class="sec-lede">Strip away the three domains and the same engine remains — and unlike the forecasts, <strong>the engine is real, substantive, and demonstrable in all three systems today</strong>. Every cycle, in every workbench, runs the same five-stage loop. Select a stage to see what it guarantees.</p>
           </div>
@@ -683,7 +876,7 @@
       <section id="open-work">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-index">04 — The Open Work</p>
+            <p class="sec-index">05 — The Open Work</p>
             <h2>Stages 4–10 are the job posting</h2>
             <p class="sec-lede">All three systems share one roadmap, and its second half is unbuilt in every repository. That is not an embarrassment to soften — <strong>it is precisely the work a collaborator can own</strong>. Each stage below names what exists to be done and the skill it calls for.</p>
           </div>
@@ -731,7 +924,7 @@
       <section id="aeon-dawn">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-index">05 — Propulsion</p>
+            <p class="sec-index">06 — Propulsion</p>
             <h2>Aeon Dawn</h2>
             <p class="sec-lede">Axiom Zeta's Mars transit concept: cut the Earth–Mars trip from about 8½ months to 4 months by using four specialized tools, each doing the job it is best at — a conventional rocket to leave Earth, a small nuclear power plant to make electricity, and two further specialized systems for the deep-space leg. <strong>It is an early concept — not built, not flown, and not tested hardware.</strong></p>
           </div>
@@ -743,7 +936,7 @@
       <section id="get-involved">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-index">06 — Get Involved</p>
+            <p class="sec-index">07 — Get Involved</p>
             <h2>Who we're looking for</h2>
             <p class="sec-lede">Researchers, engineers, and labs who would rather build a forecasting system that can prove itself than demo one that merely looks convincing.</p>
           </div>
@@ -800,7 +993,7 @@
     <footer class="site">
       <div class="wrap">
         <span class="fbrand">Axiom Zeta Innovations · E.L.L.I.A. Tech Collaboration</span>
-        <span>System status as audited November 22, 2026. Triunity's DARPA executive summary is under review — not funded.</span>
+        <span>System status as audited November 22, 2026. Triunity's DARPA executive summary is under review — not funded. Four further projects added December 2026, described from their own documentation.</span>
       </div>
     </footer>
 
