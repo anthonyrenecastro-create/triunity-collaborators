@@ -101,7 +101,7 @@
         var p = project(theta, 1, level);
         if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
       }
-      ctx.strokeStyle = level % 2 ? "rgba(103,215,239,.34)" : "rgba(67,230,176,.42)";
+      ctx.strokeStyle = level % 2 ? "rgba(236,207,138,.34)" : "rgba(217,180,92,.42)";
       ctx.stroke();
     }
     for (var spoke = 0; spoke < 28; spoke += 1) {
@@ -120,7 +120,7 @@
       var pt = project(a, 0.96, lev);
       ctx.beginPath();
       ctx.arc(pt[0], pt[1], n % 9 === 0 ? 2.4 : 1.25, 0, Math.PI * 2);
-      ctx.fillStyle = n % 3 ? "rgba(103,215,239,.72)" : "rgba(67,230,176,.9)";
+      ctx.fillStyle = n % 3 ? "rgba(236,207,138,.72)" : "rgba(217,180,92,.9)";
       ctx.fill();
     }
   }
@@ -194,7 +194,7 @@
       sources.forEach(function (source) {
         ctx.beginPath();
         ctx.arc(source[0], source[1], 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#43e6b0";
+        ctx.fillStyle = "#d9b45c";
         ctx.fill();
       });
     };

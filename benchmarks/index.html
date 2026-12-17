@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks &amp; Validation Center | Axiom Zeta Innovations</title>
+<meta name="description" content="BRMO Combined-Apex full enwik9: 222,466,402 bytes, 1.779731 bpb, exact SHA-256 round-trip, deterministic. Apex90-only baseline: 244,488,257 bytes. Archive vs predictive scores distinguished.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#060a18">
+<link rel="canonical" href="https://axiomzeta-innovations.com/benchmarks/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2307111f' stroke='%23d9b45c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23d9b45c'%3E%CE%B6%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Axiom Zeta Innovations">
+<meta property="og:title" content="Benchmarks &amp; Validation Center | Axiom Zeta Innovations">
+<meta property="og:description" content="BRMO Combined-Apex full enwik9: 222,466,402 bytes, 1.779731 bpb, exact SHA-256 round-trip, deterministic. Apex90-only baseline: 244,488,257 bytes. Archive vs predictive scores distinguished."><meta property="og:url" content="https://axiomzeta-innovations.com/benchmarks/">
+<link rel="stylesheet" href="/assets/rebuild.css">
+</head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="utility-bar"><div class="wrap utility-inner">
+<span>Axiom Zeta Innovations · Research-centric technology company</span>
+<span><a href="https://axiomzetainnovations.com/">Corporate website</a> · <a href="/benchmarks/">Validation &amp; benchmarks</a></span>
+</div></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="Axiom Zeta Innovations home"><span class="brand-mark" aria-hidden="true">ζ</span>
+<span class="brand-text"><strong>AXIOM ZETA INNOVATIONS</strong><small>From Theory to Real-World Impact</small></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav class="main-nav" id="main-nav" aria-label="Primary"><a href="/">Home</a><a href="/core-research/">Core Research</a><a href="/technologies/">Technologies</a><a href="/products/">Products</a><a href="/industries/">Industries</a><a href="/publications/">Publications</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/collaborate/">Collaborate</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">Benchmarks · Research &amp; Validation Center</p>
+<h1>Measured results, <span class="gradient">labeled by configuration</span></h1>
+<p class="lede">Every figure below names its exact configuration. Archive performance (bytes produced by a complete compressor) is reported separately from predictive language-model scores (cross-entropy bits per byte), which are not archive sizes.</p></div></section>
+<section class="section"><div class="wrap">
+<h2>Full enwik9 lossless compression — two verified configurations</h2>
+<div class="table-scroll"><table>
+<tr><th>Measure</th><th>BRMO Combined-Apex</th><th>Apex90-only baseline</th></tr>
+<tr><td>Corpus</td><td colspan="2">enwik9, <strong>1,000,000,000 bytes</strong>, SHA-256 <code>159b8535…</code> verified before the run</td></tr>
+<tr><td>Mode</td><td>Structural-dictionary front-end into Apex90 mixed3+match; no trained weights; dictionary counted in-archive</td><td>Apex90 mixed3+match statistical engine alone</td></tr>
+<tr><td>Archive size</td><td><strong>222,466,402 bytes</strong></td><td><strong>244,488,257 bytes</strong></td></tr>
+<tr><td>Density</td><td><strong>1.779731 bits/byte</strong> (22.2466% of input; ≈77.75% reduction)</td><td><strong>1.9559 bits/byte</strong></td></tr>
+<tr><td>Round-trip</td><td colspan="2">Exact SHA-256 restoration of the original corpus</td></tr>
+<tr><td>Determinism</td><td>Second full run produced a <strong>byte-identical archive</strong>; archive SHA-256 <code>44bf6ed67349b8ee79d875975b08d2c8ca1e1eef6878857098cb2a2f166743dd</code></td><td>Baseline reproduced</td></tr>
+<tr><td>Runtime</td><td>Compress 4,573.6 s · Decompress 1,624.1 s</td><td>—</td></tr>
+<tr><td>Record</td><td><code>full-enwik9-combined-apex-results.json</code>, private BRMO-EVIE-Atlantean-Hybrid repository, commit <code>a60ea4f</code>, evidence under <code>evidence/full-enwik9-combined-apex/</code></td><td>Site benchmark record, 2026-12-13</td></tr>
+</table></div>
+<p>Combined-Apex beats the Apex90-only baseline by <strong>22,021,855 bytes (−9.0%)</strong>. The two numbers are different configurations of the same engine family; neither replaces the other, and both are reported with their mode so the comparison is auditable.</p>
+<h2>Predictive model scores are not archive sizes</h2>
+<p>EVIE-CE, our byte-level neural predictor, measured <strong>1.3001 bits/byte held-out cross-entropy</strong>. That is a prediction score on held-out data before model weights, coder overhead, and archive structure are counted — it is not a compressed archive and must not be compared directly with the archive figures above. Neural-predictor research continues under the <a href="/core-research/pvram-brmo/">pVRAM &amp; BRMO</a> and <a href="/core-research/hrm/">HRM</a> pillars.</p>
+<h2>Validation practice</h2>
+<ul>
+<li>Exact reconstruction verified by SHA-256 on every reported archive.</li>
+<li>Determinism proven by byte-identical repeat runs where claimed.</li>
+<li>Every required byte counted: dictionary and metadata live inside the archive figure.</li>
+<li>Negative results retained — e.g., WFB matched-energy tests showing no standalone advantage are part of the record.</li>
+<li>Maturity classifications on pillar pages separate theory, formulation, numerical validation, prototypes, and benchmark-validated engineering.</li>
+</ul>
+<p>Supporting material: <a href="/publications/">Publications</a> · <a href="/laboratory/">Experimental Laboratory</a> · <a href="/validation-collaboration/">Validation &amp; Collaboration record</a> · <a href="/repositories/">Repositories</a></p>
+</div></section></main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Axiom Zeta Innovations</h3><p>Foundational Research. Sovereign Intelligence. Advanced Engineering.</p></div>
+<div><h3>Core Research</h3><ul><li><a href="/core-research/ift/">IFT — Interplayed Field Theory</a></li><li><a href="/core-research/hrm/">HRM — Helical Recursive Manifold</a></li><li><a href="/core-research/pvram-brmo/">pVRAM &amp; BRMO — Phased Virtual Memory &amp; Bandwidth-Recursive Memory Optimization</a></li><li><a href="/core-research/chaos-reduction-process/">CRP — Chaos Reduction Process</a></li><li><a href="/core-research/qagle/">QAGLE — Quantum-Adaptive Geometric Lattice Emergence</a></li><li><a href="/core-research/phase-recursion-ontology/">Phase Recursion Ontology — Phase Recursion Ontology</a></li><li><a href="/core-research/wfb/">WFB — Waveform Bridging Physics</a></li><li><a href="/core-research/murmm/">MURMM — Manifold-Unified Resonance Matter Modulation</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="/technologies/">Technologies</a></li><li><a href="/products/">Products</a></li><li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li></ul></div>
+<div><h3>Evidence</h3><ul><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/publications/">Publications</a></li><li><a href="/repositories/">Repositories</a></li><li><a href="/collaborate/">Collaborate</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Axiom Zeta Innovations LLC. Research classifications reflect evidence available at publication; theoretical work is labeled as such.</span><span>Updated 2026-12-17</span></div>
+</div></footer>
+<script>var b=document.querySelector('.menu-toggle'),n=document.getElementById('main-nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});</script>
+</body></html>
