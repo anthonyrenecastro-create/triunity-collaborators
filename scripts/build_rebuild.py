@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://axiomzeta-innovations.com"
 UPDATED = "2026-12-17"
 NAV = [("Home","/"),("Core Research","/core-research/"),("Technologies","/technologies/"),
-       ("Products","/products/"),("Industries","/industries/"),("Publications","/publications/"),
+       ("Industries","/industries/"),("Publications","/publications/"),
        ("Benchmarks","/benchmarks/"),("Collaborate","/collaborate/"),("About","/about/")]
 def esc(v): return html.escape(str(v), quote=True)
 
@@ -48,7 +48,7 @@ def page(path, title, desc, body, current):
 <div class="footer-grid">
 <div><h3>Axiom Zeta Innovations</h3><p>Foundational Research. Sovereign Intelligence. Advanced Engineering.</p></div>
 <div><h3>Core Research</h3><ul>{''.join(f'<li><a href="/core-research/{s}/">{esc(n)}</a></li>' for s,n in PILLAR_LINKS)}</ul></div>
-<div><h3>Company</h3><ul><li><a href="/technologies/">Technologies</a></li><li><a href="/products/">Products</a></li><li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="/technologies/">Technologies</a></li><li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li></ul></div>
 <div><h3>Evidence</h3><ul><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/publications/">Publications</a></li><li><a href="/repositories/">Repositories</a></li><li><a href="/collaborate/">Collaborate</a></li></ul></div>
 </div>
 <div class="footer-bottom"><span>© 2026 Axiom Zeta Innovations LLC. Research classifications reflect evidence available at publication; theoretical work is labeled as such.</span><span>Updated {UPDATED}</span></div>
@@ -76,9 +76,9 @@ PILLARS = [
  dict(slug="pvram-brmo", name="pVRAM & BRMO", full="Phased Virtual Memory & Bandwidth-Recursive Memory Optimization", maturity="Functional Prototype · Benchmark Validated (internal)",
    tag="A next-generation memory and compression system: bigger performance with fewer resources, built for sovereign and edge AI.",
    overview="pVRAM (Phased Virtual Memory) and BRMO (Bandwidth-Recursive Memory Optimization) are distinct but complementary technologies. pVRAM is an advanced memory architecture governing residency, tiering, and movement of data under tight resource budgets. BRMO is the lossless compression engine family built on those principles — statistical context modeling, long-range match prediction, and structural-dictionary front-ends — measured end-to-end on complete corpora with exact round-trip verification. Together they target sovereign and edge AI infrastructure where memory bandwidth, not raw compute, is the binding constraint.",
-   objectives=["Advanced memory residency and bandwidth optimization","Lossless compression with every required byte counted","Resource-efficient computation for edge and sovereign systems","Commercial implementation through the BRMO Nexus product line"],
-   status="Functional prototypes with internally benchmark-validated compression results on the full 1,000,000,000-byte enwik9 corpus (see Benchmarks). BRMO Nexus commercial packaging is in development; it is not yet purchasable.",
-   docs=[("Benchmarks — both verified configurations","/benchmarks/"),("Memory & Information research","/memory-information/"),("Products","/products/"),("Repositories","/repositories/")],
+   objectives=["Advanced memory residency and bandwidth optimization","Lossless compression with every required byte counted","Resource-efficient computation for edge and sovereign systems","Research implementations of the BRMO engine family, including the Nexus research system"],
+   status="Functional prototypes with internally benchmark-validated compression results on the full 1,000,000,000-byte enwik9 corpus (see Benchmarks). BRMO Nexus is a research system within this program.",
+   docs=[("Benchmarks — both verified configurations","/benchmarks/"),("Memory & Information research","/memory-information/"),("Technologies","/technologies/"),("Repositories","/repositories/")],
    apps=["Lossless data compression","Edge AI memory systems","Data sovereignty and archival","Bandwidth-constrained computing"]),
  dict(slug="chaos-reduction-process", name="CRP", full="Chaos Reduction Process", maturity="Theoretical Framework · Mathematical Formulation",
    tag="Bringing order to complex, chaotic systems — measuring instability and guiding systems toward balance.",
@@ -134,7 +134,7 @@ def build_home():
 <p class="lede"><strong>From Theory to Real-World Impact.</strong></p>
 <div class="hero-actions"><a class="button primary" href="/core-research/">Explore the eight research pillars</a>
 <a class="button" href="/benchmarks/">See verified benchmarks</a>
-<a class="button" href="/products/">BRMO Nexus products</a></div>
+<a class="button" href="/technologies/">Technologies</a></div>
 <figure class="hero-figure"><img src="/assets/axiom-zeta-hero.jpg" alt="Axiom Zeta Innovations — a glass helical hourglass manifold encircled by orbital rings and waveform lines, above a light-path grid leading to a radiant portal and glass domes: from theory to real-world impact." width="1600" height="900">
 <figcaption>“The Road We Have Traveled” — from theory to real-world impact.</figcaption></figure>
 <div class="metrics">
@@ -154,10 +154,10 @@ def build_home():
 <p><a class="button primary" href="/benchmarks/">Open the Benchmarks &amp; Validation Center</a></p>
 </div></section>
 <section class="section"><div class="wrap">
-<div class="section-head"><p class="kicker">Pathways</p><h2>Products, publications, collaboration</h2></div>
-{cards([("In development","BRMO Nexus","The primary near-term commercial offering: BRMO compression as a product — Nexus $99, Portable $179.99, Apex enterprise (pricing TBD). Checkout is not yet live; join the interest list via Collaborate.",'<p><a href="/products/">Products →</a></p>'),
+<div class="section-head"><p class="kicker">Pathways</p><h2>Technologies, publications, collaboration</h2></div>
+{cards([("Research system","BRMO & pVRAM","Memory architecture and lossless-compression research, benchmark-validated on the full enwik9 corpus with exact round-trip verification.",'<p><a href="/core-research/pvram-brmo/">pVRAM & BRMO →</a></p>'),
 ("Open record","Publications & Benchmarks","Papers, formulations, benchmark records, and reproducibility documentation — including negative results.",'<p><a href="/publications/">Publications →</a></p>'),
-("Partners","Collaborate","Research institutions, universities, engineers, enterprise partners, licensing, and strategic opportunities.",'<p><a href="/collaborate/">Collaborate →</a></p>')])}
+("Partners","Collaborate","Research institutions, universities, engineers, enterprise partners and strategic research opportunities.",'<p><a href="/collaborate/">Collaborate →</a></p>')])}
 </div></section>"""
     return page("/", "Axiom Zeta Innovations — Foundational Research, Sovereign Intelligence, Advanced Engineering",
                 "Axiom Zeta Innovations: eight core research pillars from IFT and HRM to pVRAM/BRMO, verified compression benchmarks, and sovereign AI technologies. From Theory to Real-World Impact.", body, "/")
@@ -166,7 +166,7 @@ def build_core_research():
     items = [(p["maturity"], f'{p["name"]} — {p["full"]}', p["tag"], f'<p><a href="/core-research/{p["slug"]}/">Technical overview →</a></p>') for p in PILLARS]
     body = f"""<section class="hero"><div class="wrap"><p class="eyebrow">Core Research</p>
 <h1>Eight interconnected <span class="gradient">research divisions</span></h1>
-<p class="lede">Each division has a dedicated page with technical overview, research objectives, development status, supporting documentation, and potential applications. Maturity classifications — Theoretical Framework, Mathematical Formulation, Numerical Validation, Functional Prototype, Benchmark Validated, Commercial Product, Experimental Engineering — reflect evidence, not aspiration.</p></div></section>
+<p class="lede">Each division has a dedicated page with technical overview, research objectives, development status, supporting documentation, and potential applications. Maturity classifications — Theoretical Framework, Mathematical Formulation, Numerical Validation, Functional Prototype, Benchmark Validated, Experimental Engineering — reflect evidence, not aspiration.</p></div></section>
 <section class="section"><div class="wrap">{cards(items)}
 <div class="note">Theoretical physics, proposed propulsion, and matter-modulation concepts on this site are research frameworks. They are not presented as experimentally demonstrated technologies unless supporting evidence is cited on the pillar page.</div>
 </div></section>"""
@@ -199,9 +199,9 @@ def build_pillars():
     return paths
 
 TECH = [
- ("In development","BRMO Nexus","Commercial packaging of the BRMO compression engine for desktop and workstation use. Pricing announced; checkout not yet live.","/products/"),
- ("Coming soon","BRMO Nexus Portable","Portable edition of BRMO Nexus for field and removable-media workflows.","/products/"),
- ("Coming soon","BRMO Nexus Apex","Enterprise edition with deployment and support options; pricing to be determined.","/products/"),
+ ("Research system","BRMO Nexus","Research system applying the BRMO compression engine to adaptive storage, placement, retention, and retrieval policy across larger computational systems.","/core-research/pvram-brmo/"),
+ ("In development","BRMO Nexus Portable","Portable research configuration of BRMO Nexus for field and removable-media workflows.","/core-research/pvram-brmo/"),
+ ("In development","BRMO Nexus Apex","Large-scale research configuration of the BRMO Nexus system.","/core-research/pvram-brmo/"),
  ("Benchmark validated (internal)","BRMO Flash Neural","Neural-assisted BRMO configuration; full-enwik9 Apex90-only baseline archive measured at 244,488,257 bytes with exact round-trip.","/benchmarks/"),
  ("Benchmark validated (internal)","BRMO-EVIE-Atlantean Hybrid","Combined-Apex configuration: structural-dictionary front-end into Apex90 mixed3+match — 222,466,402-byte full-enwik9 archive, deterministic, no trained weights in the measured mode.","/benchmarks/"),
  ("Functional prototype","EVIE","Evolutionary Versatile Intelligence Engine — sovereign, locally operated language-model research platform.","/core-research/hrm/"),
@@ -209,7 +209,7 @@ TECH = [
  ("In development","EVIE Sovereign Inference","Local-first inference stack for EVIE models under user control, without cloud dependency.","/industries/"),
  ("In development","EVIE 2.5B","Larger-scale EVIE configuration under development; not a released model.","/technologies/"),
  ("Functional prototype","pVRAM","Phased Virtual Memory architecture for residency and bandwidth management in resource-constrained systems.","/core-research/pvram-brmo/"),
- ("Available","QuadraSeer","Sovereign AI assistant product line from Axiom Zeta Innovations, sold through the corporate site.","https://axiomzetainnovations.com/"),
+ ("Functional system","QuadraSeer","Sovereign AI assistant system from Axiom Zeta Innovations.","https://axiomzetainnovations.com/"),
  ("Functional prototype","Triunity","Multi-agent collaboration architecture research.","/research/triunity/"),
  ("Theoretical framework","Harmonium","Whitepaper-stage framework research; no product claim.","/publications/"),
  ("Experimental engineering research","Aeon Dawn Ascendant","Advanced propulsion concept research. Theoretical and simulation stage only; no demonstrated propulsion capability.","/core-research/wfb/"),
@@ -218,30 +218,9 @@ def build_technologies():
     items=[(s,n,d,f'<p><a href="{u}">Learn more →</a></p>') for s,n,d,u in TECH]
     body=f"""<section class="hero"><div class="wrap"><p class="eyebrow">Technologies</p>
 <h1>Research, expressed as <span class="gradient">technology</span></h1>
-<p class="lede">How the core research informs specific technologies and engineering initiatives. Statuses are labeled honestly — available, in development, coming soon, prototype, or theoretical — and no dependency or maturity is implied beyond the evidence.</p></div></section>
+<p class="lede">How the core research informs specific technologies and engineering initiatives. Statuses are labeled honestly — research system, in development, prototype, or theoretical — and no dependency or maturity is implied beyond the evidence.</p></div></section>
 <section class="section"><div class="wrap">{cards(items)}</div></section>"""
-    return page("/technologies/","Technologies","Axiom Zeta technology ecosystem: BRMO Nexus line, EVIE family, pVRAM, QuadraSeer, Triunity, Harmonium, and Aeon Dawn Ascendant, with honest development status.",body,"/technologies/")
-
-def build_products():
-    body="""<section class="hero"><div class="wrap"><p class="eyebrow">Products</p>
-<h1>BRMO Nexus — <span class="gradient">compression as a product</span></h1>
-<p class="lede">BRMO Nexus is the primary near-term commercial offering of Axiom Zeta Innovations, built on the benchmark-validated BRMO engine. Pricing is announced below; checkout, download, and licensing infrastructure are still being finalized, so no purchase is taken on this page yet.</p></div></section>
-<section class="section"><div class="wrap"><div class="grid">
-<article class="card"><div class="accent"></div><span class="badge">In development</span><h3>BRMO Nexus</h3>
-<p class="price">$99</p><p>Digital download edition for desktop and workstation compression workflows.</p>
-<p><a class="button" href="/collaborate/">Register interest</a></p></article>
-<article class="card"><div class="accent"></div><span class="badge">Coming soon</span><h3>BRMO Nexus Portable</h3>
-<p class="price">$179.99</p><p>Portable edition for field, removable-media, and air-gapped workflows.</p>
-<p><a class="button" href="/collaborate/">Register interest</a></p></article>
-<article class="card"><div class="accent"></div><span class="badge">Coming soon</span><h3>BRMO Nexus Apex</h3>
-<p class="price">Enterprise</p><p>Enterprise edition with deployment and support options. Pricing to be determined.</p>
-<p><a class="button" href="/collaborate/">Contact us</a></p></article>
-</div>
-<div class="note">Status honesty: BRMO Nexus is not yet purchasable. When checkout opens, this page will link the live purchase workflow; until then, the contact pathway above is the way to register interest or discuss enterprise evaluation. Benchmark evidence for the underlying engine is on the <a href="/benchmarks/">Benchmarks</a> page.</div>
-<h2>Also available</h2>
-<p>QuadraSeer, our sovereign AI assistant line, is available through the <a href="https://axiomzetainnovations.com/">corporate website</a>. AI Change Radar and other software services are supporting offerings; they do not define the company's research identity.</p>
-</div></section>"""
-    return page("/products/","Products — BRMO Nexus","BRMO Nexus $99, Nexus Portable $179.99, Nexus Apex enterprise (TBD). In development; checkout not yet live — register interest.",body,"/products/")
+    return page("/technologies/","Technologies","Axiom Zeta technology ecosystem: BRMO research systems, EVIE family, pVRAM, QuadraSeer, Triunity, Harmonium, and Aeon Dawn Ascendant, with honest development status.",body,"/technologies/")
 
 INDUSTRIES=[
  ("Sovereign AI","Local-first intelligence, resource-efficient inference, data sovereignty, and independent computational infrastructure — HRM, EVIE, and pVRAM/BRMO research applied to AI you control."),
@@ -295,7 +274,7 @@ def build_collaborate():
     aud=[("Research institutions & universities","Joint research, independent validation, and replication studies of published frameworks and benchmarks."),
     ("Independent scientists & engineers","Collaboration on open research tracks, falsifier suites, and reproducibility work."),
     ("Open-source developers","Contributions to public repositories under their stated licenses."),
-    ("Enterprise technology partners","Evaluation of BRMO Nexus Apex and sovereign-AI infrastructure for deployment."),
+    ("Enterprise technology partners","Joint evaluation of sovereign-AI research infrastructure."),
     ("Private investors","Research-portfolio and commercialization discussions."),
     ("Technology licensing partners","Licensing of Axiom Zeta frameworks and implementations."),
     ("Strategic acquisitions & acquihire","Qualified strategic inquiries regarding the research portfolio and team.")]
@@ -305,7 +284,6 @@ def build_collaborate():
 <p class="lede">Dedicated pathways for qualified organizations and researchers to explore the Axiom Zeta portfolio. Proprietary intellectual property is protected: private repositories, confidential implementation details, and unpublished patent-sensitive material are shared only under agreement.</p>
 <p><a class="button primary" href="mailto:anthony.castro@axiomzetainnovations.com">anthony.castro@axiomzetainnovations.com</a></p></div></section>
 <section class="section"><div class="wrap">{cards(items)}
-<div class="note">Registering interest in BRMO Nexus, Nexus Portable, or Nexus Apex: email us with the edition and your use case, and we will notify you when checkout opens.</div>
 </div></section>"""
     return page("/collaborate/","Collaborate","Collaboration pathways: research institutions, universities, scientists, engineers, enterprise partners, investors, licensing, and strategic opportunities.",body,"/collaborate/")
 
@@ -315,7 +293,7 @@ def build_about():
 <p class="lede">Axiom Zeta Innovations LLC is a Texas technology company translating original scientific and computational research into practical technologies. It is not simply an AI company, software vendor, or theoretical research organization.</p></div></section>
 <section class="section"><div class="wrap">
 <h2>Positioning</h2>
-<p>Axiom Zeta Innovations develops original scientific and computational frameworks with the objective of translating them into practical technologies across intelligence, computation, robotics, materials, energy, and transportation. Our identity is not defined by a single product; our products are practical expressions of a broader research ecosystem.</p>
+<p>Axiom Zeta Innovations develops original scientific and computational frameworks with the objective of translating them into practical technologies across intelligence, computation, robotics, materials, energy, and transportation. Our identity is not defined by a single product; our technologies are practical expressions of a broader research ecosystem.</p>
 <p><strong>Foundational Research. Sovereign Intelligence. Advanced Engineering. From Theory to Real-World Impact.</strong></p>
 <h2>How we work</h2>
 <ul>
@@ -325,7 +303,7 @@ def build_about():
 <li><strong>Counted bytes:</strong> compression claims include every required byte and verify by exact hash.</li>
 </ul>
 <h2>Explore</h2>
-<p><a href="/core-research/">Core Research</a> · <a href="/technologies/">Technologies</a> · <a href="/products/">Products</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="/collaborate/">Collaborate</a> · <a href="https://axiomzetainnovations.com/">Corporate website</a></p>
+<p><a href="/core-research/">Core Research</a> · <a href="/technologies/">Technologies</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="/collaborate/">Collaborate</a> · <a href="https://axiomzetainnovations.com/">Corporate website</a></p>
 </div></section>"""
     return page("/about/","About Axiom Zeta Innovations","Axiom Zeta Innovations LLC: foundational research, sovereign intelligence, advanced engineering — from theory to real-world impact.",body,"/about/")
 
@@ -334,13 +312,14 @@ REDIRECTS=[
  ("/mathematics/hrm/","/core-research/hrm/"),
  ("/mathematics/chaos-reduction-process/","/core-research/chaos-reduction-process/"),
  ("/mathematics/phase-recursion-ontology/","/core-research/phase-recursion-ontology/"),
+ ("/products/","/technologies/"),
 ]
 def patch_legacy_nav():
     nav="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in NAV)
     changed=[]
     for f in ROOT.rglob("index.html"):
         rel="/"+str(f.parent.relative_to(ROOT))+"/" if f.parent!=ROOT else "/"
-        if rel in ("/",) or rel.startswith(("/core-research/","/technologies/","/products/","/industries/","/benchmarks/","/collaborate/","/about/")):
+        if rel in ("/",) or rel.startswith(("/core-research/","/technologies/","/industries/","/benchmarks/","/collaborate/","/about/")):
             continue
         s=f.read_text()
         s2=re.sub(r'(<nav class="main-nav"[^>]*>).*?(</nav>)', lambda m: m.group(1)+nav+m.group(2), s, flags=re.S)
@@ -361,7 +340,7 @@ def write_vercel_and_sitemap(paths):
 
 if __name__=="__main__":
     paths=[build_home(),build_core_research()]+build_pillars()+[
-        build_technologies(),build_products(),build_industries(),
+        build_technologies(),build_industries(),
         build_benchmarks(),build_collaborate(),build_about()]
     print("generated:",*paths,sep="\n  ")
     print("legacy nav patched:",patch_legacy_nav())

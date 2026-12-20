@@ -52,6 +52,11 @@
       "permanent": true
     },
     {
+      "source": "/products",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
       "source": "/mathematics/interplayed-field-theory/",
       "destination": "/core-research/ift/",
       "permanent": true
@@ -69,6 +74,11 @@
     {
       "source": "/mathematics/phase-recursion-ontology/",
       "destination": "/core-research/phase-recursion-ontology/",
+      "permanent": true
+    },
+    {
+      "source": "/products/",
+      "destination": "/technologies/",
       "permanent": true
     }
   ]
