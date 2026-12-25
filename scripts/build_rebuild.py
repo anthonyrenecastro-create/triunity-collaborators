@@ -17,7 +17,22 @@ NAV = [("Home","/"),("Core Research","/core-research/"),("Technologies","/techno
        ("Benchmarks","/benchmarks/"),("Collaborate","/collaborate/"),("About","/about/")]
 def esc(v): return html.escape(str(v), quote=True)
 
-def page(path, title, desc, body, current):
+OG_IMAGES = {"ift": "og-ift.jpg", "hrm": "og-hrm.jpg", "pvram-brmo": "og-pvram-brmo.jpg",
+             "chaos-reduction-process": "og-crp.jpg", "qagle": "og-qagle.jpg",
+             "phase-recursion-ontology": "og-phase-recursion-ontology.jpg",
+             "wfb": "og-wfb.jpg", "murmm": "og-murmm.jpg"}
+
+def page(path, title, desc, body, current, og_image=None):
+    og_img = ""
+    if og_image:
+        img_url = f"{BASE}/assets/og/{og_image}"
+        og_img = (f'\n<meta property="og:image" content="{img_url}">'
+                  f'<meta property="og:image:width" content="1200">'
+                  f'<meta property="og:image:height" content="630">'
+                  f'\n<meta name="twitter:card" content="summary_large_image">'
+                  f'<meta name="twitter:title" content="{esc(title)} | Axiom Zeta Innovations">'
+                  f'<meta name="twitter:description" content="{esc(desc)}">'
+                  f'<meta name="twitter:image" content="{img_url}">')
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{esc(n)}</a>' for n,u in NAV)
     doc = f"""<!doctype html>
 <html lang="en"><head>
@@ -29,7 +44,7 @@ def page(path, title, desc, body, current):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2307111f' stroke='%23d9b45c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23d9b45c'%3E%CE%B6%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Axiom Zeta Innovations">
 <meta property="og:title" content="{esc(title)} | Axiom Zeta Innovations">
-<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}">
+<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}">{og_img}
 <link rel="stylesheet" href="/assets/rebuild.css">
 </head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -160,7 +175,7 @@ def build_home():
 ("Partners","Collaborate","Research institutions, universities, engineers, enterprise partners and strategic research opportunities.",'<p><a href="/collaborate/">Collaborate →</a></p>')])}
 </div></section>"""
     return page("/", "Axiom Zeta Innovations — Foundational Research, Sovereign Intelligence, Advanced Engineering",
-                "Axiom Zeta Innovations: eight core research pillars from IFT and HRM to pVRAM/BRMO, verified compression benchmarks, and sovereign AI technologies. From Theory to Real-World Impact.", body, "/")
+                "Axiom Zeta Innovations: eight core research pillars from IFT and HRM to pVRAM/BRMO, verified compression benchmarks, and sovereign AI technologies. From Theory to Real-World Impact.", body, "/", og_image="og-home.jpg")
 
 def build_core_research():
     items = [(p["maturity"], f'{p["name"]} — {p["full"]}', p["tag"], f'<p><a href="/core-research/{p["slug"]}/">Technical overview →</a></p>') for p in PILLARS]
@@ -195,7 +210,7 @@ def build_pillars():
 <h2>Connected pillars</h2><ul>{others}</ul>
 <p><a href="/core-research/">← All core research</a></p>
 </div></section>"""
-        paths.append(page(f'/core-research/{p["slug"]}/', f'{p["name"]} — {p["full"]}', p["tag"], body, "/core-research/"))
+        paths.append(page(f'/core-research/{p["slug"]}/', f'{p["name"]} — {p["full"]}', p["tag"], body, "/core-research/", og_image=OG_IMAGES[p["slug"]]))
     return paths
 
 TECH = [
